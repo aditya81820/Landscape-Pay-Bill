@@ -1,0 +1,228 @@
+@page {
+    size: landscape;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items:flex-start;
+    flex: 1 0 auto;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+    min-height: 0;
+    /* background-color: yellow; */
+
+}
+
+.payment-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-sizing: border-box;
+    padding:0px;
+    min-height: 100%;
+    background-color: #ffffff;
+    overflow: hidden;
+    background: linear-gradient( #f1f8f8 0%, rgba(244,254,255,0) 70%);
+
+}
+
+.payment-container::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    left: -120px;
+    width: 75%;
+    max-width: 900px;
+    height: 360px;
+    border-top-right-radius: 500px;
+    border-bottom-right-radius: 500px;
+    transform: skewX(-8deg);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.payment-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+#greeting {
+    font-size: 50px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+#payment-instruction {
+    color: #666;
+    font-weight: bold;
+    font-style: italic;
+    margin-bottom: 2px;
+    font-size: 35px;
+}
+
+#date {
+    font-size: 35px;
+    color: #999999;
+    margin: 10px 0;
+}
+
+#company {
+    font-size: 35px;
+    color: #999999;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+#contact {
+    font-size: 30px;
+    color: #999999;
+    margin: 10px 0;
+}
+
+#amount {
+    font-size: 55px;
+    color: #cf1414;
+    background-color: white;
+    padding: 25px 120px;
+    border-radius: 10px;
+    display: inline-block;
+    margin: 28px 0 25px 0;
+    box-shadow: 0 20px 15px -12px rgba(0,0,0,0.18), 0 -10px 15px -12px rgba(0,0,0,0.08); 
+    min-width: 700px;
+    width: 80%;
+    max-width: 700px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+}
+
+.bottom-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 2px 0;
+    margin-top: auto;
+}
+
+.bottom-left{
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+} 
+.bottom-left img{
+    opacity: 30%;
+}
+
+.bottom-right {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    font-size: 24px;
+    color: #999999;
+    flex-direction:column;
+}
+.bottom-right p{
+    margin: 0;
+}
+
+
+.bottom-center {
+    flex: 2;
+    text-align: center;
+}
+
+.corner-image {
+    max-width: 150px;
+    height: auto;
+    display: block;
+}
+
+.bottom-right img {
+    max-width: 200px;
+    height: auto;
+    display: block;
+}
+
+#payment-button {
+    font-size: 22px;
+    color: #999999;
+    font-weight: 400;
+    margin: 10px 0 0 0;
+}
+
+@media print {
+    @page {
+        size: landscape;
+        margin: 0;
+        background: #f4feff;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .container {
+        flex: 1 0 auto;
+        margin: 0;
+        padding: 0;
+        min-height: 0;
+    }
+
+    .payment-container {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 20px 0 0;
+        min-height: 100%;
+    }
+
+    .payment-details {
+        justify-content: center;
+        padding: 0 20px;
+    }
+
+    .bottom-section {
+        position: static;
+        padding: 20px 20px 20px;
+        margin-top: auto;
+    }
+
+    .payment-button, .no-print {
+        display: none !important;
+    }
+}
